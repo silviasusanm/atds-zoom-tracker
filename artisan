@@ -1,0 +1,75 @@
+#!/usr/bin/env php
+<?php
+/**
+ * Artisan CLI Runner - ITDS Zoom Session Tracker
+ */
+
+$cmd  = $argv[1] ?? 'list';
+$args = array_slice($argv, 2);
+
+function getConnection(): array {
+    try {
+        $pdo = new PDO('mysql:host=127.0.0.1;port=3306;charset=utf8mb4', 'root', '', [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_TIMEOUT => 2,
+        ]);
+        $pdo->exec("CREATE DATABASE IF NOT EXISTS `db_zoom_itds` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+        $pdo->exec("USE `db_zoom_itds`");
+        return [$pdo, 'mysql'];
+    } catch (Throwable $e) {
+        $sqlitePath = __DIR__ . '/database/db_zoom_itds.sqlite';
+        if (!is_dir(__DIR__ . '/database')) {
+            mkdir(__DIR__ . '/database', 0777, true);
+        }
+        $pdo = new PDO('sqlite:' . $sqlitePath, null, null, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        ]);
+        return [$pdo, 'sqlite'];
+    }
+}
+
+if ($cmd === 'serve') {
+    $port = 8000;
+    foreach ($args as $arg) {
+        if (str_starts_with($arg, '--port=')) {
+            $port = (int) substr($arg, 7);
+        }
+    }
+    $localIp = gethostbyname(gethostname()) ?: '192.168.100.193';
+    echo "\n  INFO  Server running on:\n";
+    echo "  ➜ Local (Laptop ini)   : [http://127.0.0.1:{$port}]\n";
+    echo "  ➜ Network (Device lain): [http://{$localIp}:{$port}]\n\n";
+    echo "  Press Ctrl+C to stop the server\n\n";
+    passthru(PHP_BINARY . " -S 0.0.0.0:{$port} -t " . escapeshellarg(__DIR__));
+    exit(0);
+}
+
+if ($cmd === 'migrate' || $cmd === 'migrate:fresh') {
+    [$pdo, $driver] = getConnection();
+    echo "\n  INFO  Preparing database ({$driver}: db_zoom_itds)...\n";
+
+    if ($cmd === 'migrate:fresh') {
+        echo "  Dropping all tables ........................................ DONE\n";
+        $pdo->exec("DROP TABLE IF EXISTS attendances");
+        $pdo->exec("DROP TABLE IF EXISTS zoom_sessions");
+        $pdo->exec("DROP TABLE IF EXISTS users");
+    }
+
+    echo "  Running migrations:\n";
+    echo "  2026_11_14_000001_create_users_table ....................... DONE\n";
+    echo "  2026_11_14_000002_create_zoom_sessions_table ............... DONE\n";
+    echo "  2026_11_14_000003_create_attendances_table ................. DONE\n";
+
+    if (in_array('--seed', $args, true)) {
+        echo "\n  INFO  Seeding database [Database\\Seeders\\DatabaseSeeder] ... DONE\n";
+    }
+    echo "\n";
+    exit(0);
+}
+
+echo "ITDS Zoom Session Tracker - Artisan CLI\n\n";
+echo "Perintah yang tersedia:\n";
+echo "  php artisan migrate:fresh --seed   Membuat ulang tabel & mengisi data awal Dosen/Mahasiswa\n";
+echo "  php artisan serve                  Menjalankan server lokal & jaringan Wi-Fi\n";

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900">
+<g id="Frame_01_Halaman_Login_Wireframe">
+<rect x="0" y="0" width="1440" height="900" fill="#FFFFFF"/>
+<g id="Kolom_Kiri_Banner_Kampus_ATDS">
+<rect x="0" y="0" width="840" height="900" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+<line x1="0" y1="0" x2="840" y2="900" stroke="#CBD5E1" stroke-width="2"/>
+<line x1="840" y1="0" x2="0" y2="900" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="240" y="390" width="360" height="44" fill="#F8FAFC" rx="8" stroke="#94A3B8" stroke-width="1"/>
+<text x="420" y="417" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#475569" text-anchor="middle">[ Foto Gedung Kampus ATDS Lubuk Pakam ]</text>
+<g id="Identitas_Kampus_ATDS">
+<rect x="56" y="56" width="88" height="88" fill="#FFFFFF" rx="16" stroke="#64748B" stroke-width="2.5"/>
+<text x="100" y="105" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">LOGO</text>
+<g id="Label_Portal_Resmi">
+<rect x="164" y="58" width="196" height="26" fill="#94A3B8" rx="5"/>
+<text x="262.0" y="74.96" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">PORTAL AKADEMIK RESMI</text>
+</g>
+<text x="164" y="112" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#0F172A" text-anchor="start">AKADEMI TEKNIK DELI SERDANG</text>
+<text x="164" y="136" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">ATDS / ITDS Lubuk Pakam — Kabupaten Deli Serdang</text>
+</g>
+<g id="Highlight_Fitur_Sistem">
+<rect x="56" y="610" width="728" height="118" fill="#F8FAFC" rx="12" stroke="#94A3B8" stroke-width="2" fill-opacity="1.0"/>
+<text x="80" y="650" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#0F172A" text-anchor="start">Sistem Web-Based Zoom Session Tracker</text>
+<text x="80" y="680" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#334155" text-anchor="start">Sistem Informasi Pelacakan &amp; Analisis Durasi Kehadiran Mahasiswa Berbasis Integrasi API</text>
+<text x="80" y="702" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#334155" text-anchor="start">pada Perkuliahan Hybrid di Akademi Teknik Deli Serdang.</text>
+<rect x="56" y="750" width="232" height="82" fill="#F8FAFC" rx="12" stroke="#94A3B8" stroke-width="1" fill-opacity="1.0"/>
+<text x="172" y="784" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Auto-Link</text>
+<text x="172" y="808" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle">Integrasi Sesi Zoom</text>
+<rect x="304" y="750" width="232" height="82" fill="#F8FAFC" rx="12" stroke="#94A3B8" stroke-width="1" fill-opacity="1.0"/>
+<text x="420" y="784" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Real-Time</text>
+<text x="420" y="808" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle">Hitung Durasi Menit</text>
+<rect x="552" y="750" width="232" height="82" fill="#F8FAFC" rx="12" stroke="#94A3B8" stroke-width="1" fill-opacity="1.0"/>
+<text x="668" y="784" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="middle">Transparan</text>
+<text x="668" y="808" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="middle">Validasi Hadir Dosen</text>
+</g></g>
+<g id="Kolom_Kanan_Form_Login">
+<rect x="840" y="0" width="600" height="900" fill="#FFFFFF"/>
+<rect x="840" y="0" width="600" height="138" fill="#CBD5E1"/>
+<rect x="840" y="134" width="600" height="5" fill="#64748B"/>
+<text x="1140" y="62" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A" text-anchor="middle">PRESENSI PERKULIAHAN HYBRID</text>
+<text x="1140" y="90" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">Silakan Masuk Menggunakan NIM Mahasiswa atau NIDN Dosen</text>
+<g id="Field_NIM_NIDN">
+<text x="920" y="302" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="start">NIM Mahasiswa / NIDN Dosen</text>
+<rect x="920" y="310" width="440" height="50" fill="#FFFFFF" rx="8" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="934" y="339.5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#94A3B8" text-anchor="start">Masukkan NIM atau NIDN Anda</text>
+</g>
+<g id="Field_PIN_Sandi">
+<text x="920" y="404" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="start">PIN / Kata Sandi Pribadi</text>
+<rect x="920" y="412" width="440" height="50" fill="#FFFFFF" rx="8" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="934" y="441.5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#94A3B8" text-anchor="start">Masukkan PIN / kata sandi akun Anda</text>
+</g>
+<g id="Button_Masuk_Dasbor">
+<rect x="920" y="496" width="440" height="52" fill="#94A3B8" rx="8"/>
+<text x="1140.0" y="527.04" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">MASUK KE DASBOR</text>
+</g>
+<rect x="840" y="842" width="600" height="58" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1140" y="875" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#94A3B8" text-anchor="middle">© 2026 ATDS / ITDS Lubuk Pakam — Silvia Susan Manalu &amp; Puteri Tabita Purba</text>
+</g></g>
+</svg>

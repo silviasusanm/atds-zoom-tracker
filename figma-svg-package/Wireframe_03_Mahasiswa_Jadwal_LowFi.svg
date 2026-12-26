@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900">
+<g id="Frame_07_Mahasiswa_Jadwal_Wireframe">
+<rect x="0" y="0" width="1440" height="900" fill="#F1F5F9"/>
+<g id="Sidebar_Mahasiswa">
+<rect x="0" y="0" width="260" height="900" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+<g id="Logo_Profil_ATDS">
+<circle cx="130" cy="88" r="48" fill="#CBD5E1"/>
+<circle cx="130" cy="88" r="41" fill="#FFFFFF"/>
+<text x="130" y="92" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">LOGO ATDS</text>
+</g>
+<text x="130" y="164" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A" text-anchor="middle">Silvia Susan Manalu</text>
+<text x="130" y="186" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#475569" text-anchor="middle">NIM: 220101001</text>
+<g id="Navigasi_Menu_Utama">
+<g id="Menu_Dashboard">
+<rect x="20" y="224" width="220" height="42" fill="#FFFFFF" rx="6" stroke="#94A3B8" stroke-width="1"/>
+<text x="130.0" y="249.5" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">Dashboard</text>
+</g>
+<g id="Menu_Jadwal_Sesi_Zoom">
+<rect x="20" y="276" width="220" height="42" fill="#94A3B8" rx="6" stroke="#94A3B8" stroke-width="1"/>
+<text x="130.0" y="301.5" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">Jadwal Sesi Zoom</text>
+</g>
+<g id="Menu_Riwayat_Kehadiran">
+<rect x="20" y="328" width="220" height="42" fill="#FFFFFF" rx="6" stroke="#94A3B8" stroke-width="1"/>
+<text x="130.0" y="353.5" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">Riwayat Kehadiran</text>
+</g>
+</g>
+<g id="Tombol_Keluar">
+<rect x="20" y="834" width="220" height="42" fill="#64748B" rx="6"/>
+<text x="130.0" y="859.5" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">[-&gt; Keluar</text>
+</g>
+</g>
+<g id="Header_Bar_Atas">
+<rect x="290" y="26" width="1120" height="56" fill="#CBD5E1" rx="8" stroke="#94A3B8" stroke-width="1"/>
+<text x="314" y="59" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A" text-anchor="start">Jadwal Sesi Perkuliahan Zoom</text>
+<g id="Filter_Kode_Kelas">
+<g id="Filter_API-00">
+<rect x="1030" y="39" width="74" height="30" fill="#64748B" rx="5"/>
+<text x="1067.0" y="58.14" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">API-00</text>
+</g>
+<g id="Filter_API-06">
+<rect x="1112" y="39" width="74" height="30" fill="#F8FAFC" rx="5"/>
+<text x="1149.0" y="58.14" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">API-06</text>
+</g>
+<g id="Filter_RPL-06">
+<rect x="1194" y="39" width="74" height="30" fill="#F8FAFC" rx="5"/>
+<text x="1231.0" y="58.14" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">RPL-06</text>
+</g>
+<g id="Filter_Semua_Kelas">
+<rect x="1276" y="39" width="96" height="30" fill="#F8FAFC" rx="5"/>
+<text x="1324.0" y="58.14" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">Semua Kelas</text>
+</g>
+</g></g>
+<g id="Daftar_Jadwal_Zoom_Mahasiswa">
+<rect x="290" y="104" width="1120" height="560" fill="#FFFFFF" rx="12" stroke="#E2E8F0" stroke-width="1"/>
+<g id="Item_Jadwal_4">
+<text x="322" y="154" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#475569" text-anchor="start">API-00 · Pertemuan 4 — Integrasi Sistem Enterprise &amp; API</text>
+<text x="322" y="178" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#94A3B8" text-anchor="start">03/12/2026 · 08:00 WIB · Dosen: Hendra Pratama · Min. Hadir: 45 Menit</text>
+<text x="322" y="202" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">Materi: Implementasi Webhook &amp; Sinkronisasi Peserta Zoom</text>
+<g id="Pill_Dur_0">
+<rect x="1110" y="158" width="78" height="34" fill="#F1F5F9" rx="6" stroke="#94A3B8" stroke-width="1"/>
+<text x="1149.0" y="179.32" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">48 mnt</text>
+</g>
+<g id="Btn_Gabung_Zoom_0">
+<rect x="1200" y="156" width="174" height="38" fill="#94A3B8" rx="6"/>
+<text x="1287.0" y="179.5" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">Gabung Zoom</text>
+</g>
+</g>
+<g id="Item_Jadwal_3">
+<line x1="322" y1="252" x2="1378" y2="252" stroke="#E2E8F0" stroke-width="1"/>
+<text x="322" y="282" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#475569" text-anchor="start">API-00 · Pertemuan 3 — Integrasi Sistem Enterprise &amp; API</text>
+<g id="Mhs_Ended_1">
+<rect x="782" y="266" width="114" height="22" fill="#E2E8F0" rx="4"/>
+<text x="839.0" y="280.6" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">DIAKHIRI DOSEN</text>
+</g>
+<text x="322" y="306" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#94A3B8" text-anchor="start">26/11/2026 · 08:00 WIB · Dosen: Hendra Pratama · Min. Hadir: 45 Menit</text>
+<text x="322" y="330" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">Materi: Arsitektur JSON &amp; Otentikasi Endpoint</text>
+<g id="Pill_Dur_1">
+<rect x="1110" y="286" width="78" height="34" fill="#F1F5F9" rx="6" stroke="#94A3B8" stroke-width="1"/>
+<text x="1149.0" y="307.32" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">92 mnt</text>
+</g>
+<g id="Btn_Join_Locked_1">
+<rect x="1200" y="284" width="174" height="38" fill="#E2E8F0" rx="6" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1287.0" y="307.32" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#64748B" text-anchor="middle">Sesi Telah Berakhir</text>
+</g>
+</g>
+<g id="Item_Jadwal_2">
+<line x1="322" y1="380" x2="1378" y2="380" stroke="#E2E8F0" stroke-width="1"/>
+<text x="322" y="410" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#475569" text-anchor="start">API-00 · Pertemuan 2 — Integrasi Sistem Enterprise &amp; API</text>
+<g id="Mhs_Ended_2">
+<rect x="782" y="394" width="114" height="22" fill="#E2E8F0" rx="4"/>
+<text x="839.0" y="408.6" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">DIAKHIRI DOSEN</text>
+</g>
+<text x="322" y="434" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#94A3B8" text-anchor="start">19/11/2026 · 08:00 WIB · Dosen: Hendra Pratama · Min. Hadir: 45 Menit</text>
+<text x="322" y="458" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">Materi: Pemodelan Basis Data Relasional &amp; MVC Laravel</text>
+<g id="Pill_Dur_2">
+<rect x="1110" y="414" width="78" height="34" fill="#F1F5F9" rx="6" stroke="#94A3B8" stroke-width="1"/>
+<text x="1149.0" y="435.32" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">55 mnt</text>
+</g>
+<g id="Btn_Join_Locked_2">
+<rect x="1200" y="412" width="174" height="38" fill="#E2E8F0" rx="6" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1287.0" y="435.32" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#64748B" text-anchor="middle">Sesi Telah Berakhir</text>
+</g>
+</g>
+<g id="Item_Jadwal_1">
+<line x1="322" y1="508" x2="1378" y2="508" stroke="#E2E8F0" stroke-width="1"/>
+<text x="322" y="538" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#475569" text-anchor="start">API-00 · Pertemuan 1 — Integrasi Sistem Enterprise &amp; API</text>
+<g id="Mhs_Ended_3">
+<rect x="782" y="522" width="114" height="22" fill="#E2E8F0" rx="4"/>
+<text x="839.0" y="536.6" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#64748B" text-anchor="middle">DIAKHIRI DOSEN</text>
+</g>
+<text x="322" y="562" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#94A3B8" text-anchor="start">12/11/2026 · 08:00 WIB · Dosen: Hendra Pratama · Min. Hadir: 45 Menit</text>
+<text x="322" y="586" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">Materi: Pengantar Perkuliahan Hybrid &amp; Kontrak Kuliah</text>
+<g id="Btn_Join_Locked_3">
+<rect x="1200" y="540" width="174" height="38" fill="#E2E8F0" rx="6" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1287.0" y="563.32" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#64748B" text-anchor="middle">Sesi Telah Berakhir</text>
+</g>
+</g>
+</g></g>
+</svg>

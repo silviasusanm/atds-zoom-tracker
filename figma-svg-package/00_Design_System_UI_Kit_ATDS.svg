@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900">
+<g id="Frame_00_Design_System_ATDS">
+<rect x="0" y="0" width="1440" height="900" fill="#F1F5F9"/>
+<rect x="40" y="32" width="1360" height="88" fill="#1E529E" rx="12"/>
+<rect x="40" y="114" width="1360" height="6" fill="#E5A923"/>
+<text x="72" y="72" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start">DESIGN SYSTEM &amp; UI COMPONENT KIT — ITDS / ATDS ZOOM SESSION TRACKER</text>
+<text x="72" y="98" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#DBEAFE" text-anchor="start">UI/UX Designer: Silvia Susan Manalu  |  Tema Identitas Resmi Akademi Teknik Deli Serdang Lubuk Pakam</text>
+<rect x="40" y="146" width="660" height="340" fill="#FFFFFF" rx="12" stroke="#E2E8F0" stroke-width="1"/>
+<text x="68" y="182" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E529E" text-anchor="start">1. Color Palette (Identitas Visual ATDS)</text>
+<line x1="68" y1="198" x2="672" y2="198" stroke="#E2E8F0" stroke-width="1"/>
+<g id="Color_Primary_Blue">
+<rect x="68" y="218" width="184" height="64" fill="#1E529E" rx="8" stroke="#CBD5E1" stroke-width="1"/>
+<text x="68" y="302" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E293B" text-anchor="start">Primary Blue (#1E529E)</text>
+<text x="68" y="320" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748B" text-anchor="start">Sidebar &amp; Header Utama</text>
+</g>
+<g id="Color_Dark_Navy">
+<rect x="272" y="218" width="184" height="64" fill="#163C75" rx="8" stroke="#CBD5E1" stroke-width="1"/>
+<text x="272" y="302" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E293B" text-anchor="start">Dark Navy (#163C75)</text>
+<text x="272" y="320" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748B" text-anchor="start">Overlay &amp; Hover Primer</text>
+</g>
+<g id="Color_Accent_Gold">
+<rect x="476" y="218" width="184" height="64" fill="#E5A923" rx="8" stroke="#CBD5E1" stroke-width="1"/>
+<text x="476" y="302" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E293B" text-anchor="start">Accent Gold (#E5A923)</text>
+<text x="476" y="320" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748B" text-anchor="start">CTA Button &amp; Menu Aktif</text>
+</g>
+<g id="Color_Valid_Green">
+<rect x="68" y="346" width="184" height="64" fill="#4CAF50" rx="8" stroke="#CBD5E1" stroke-width="1"/>
+<text x="68" y="430" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E293B" text-anchor="start">Valid Green (#4CAF50)</text>
+<text x="68" y="448" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748B" text-anchor="start">Status Hadir Tervalidasi</text>
+</g>
+<g id="Color_Alert_Red">
+<rect x="272" y="346" width="184" height="64" fill="#D9534F" rx="8" stroke="#CBD5E1" stroke-width="1"/>
+<text x="272" y="430" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E293B" text-anchor="start">Alert Red (#D9534F)</text>
+<text x="272" y="448" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748B" text-anchor="start">Belum Hadir &amp; Akhiri Sesi</text>
+</g>
+<g id="Color_Surface_Slate">
+<rect x="476" y="346" width="184" height="64" fill="#F1F5F9" rx="8" stroke="#CBD5E1" stroke-width="1"/>
+<text x="476" y="430" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E293B" text-anchor="start">Surface Slate (#F1F5F9)</text>
+<text x="476" y="448" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748B" text-anchor="start">Latar Belakang Aplikasi</text>
+</g>
+<rect x="724" y="146" width="676" height="340" fill="#FFFFFF" rx="12" stroke="#E2E8F0" stroke-width="1"/>
+<text x="752" y="182" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E529E" text-anchor="start">2. Typography Scale (Inter / Sans-Serif)</text>
+<line x1="752" y1="198" x2="1372" y2="198" stroke="#E2E8F0" stroke-width="1"/>
+<text x="752" y="240" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#1E293B" text-anchor="start">Heading 1 — Portal Akademik (24px Bold)</text>
+<text x="752" y="282" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#1E529E" text-anchor="start">Heading 2 — Judul Halaman Dasbor (18px Bold)</text>
+<text x="752" y="318" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E293B" text-anchor="start">Heading 3 — Judul Sesi Pertemuan (15px Bold)</text>
+<text x="752" y="352" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#1E293B" text-anchor="start">Body Regular — Deskripsi Materi &amp; Tabel (13px Regular)</text>
+<text x="752" y="384" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748B" text-anchor="start">Caption / Metadata — Tanggal, WIB, &amp; Durasi (12px Regular)</text>
+<text x="752" y="424" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#1E529E" text-anchor="start">Metric Display — 195 Menit (32px ExtraBold)</text>
+<rect x="40" y="510" width="1360" height="356" fill="#FFFFFF" rx="12" stroke="#E2E8F0" stroke-width="1"/>
+<text x="68" y="546" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E529E" text-anchor="start">3. Reusable UI Components (Buttons, Status Badges, Dropdown, &amp; Input Fields)</text>
+<line x1="68" y1="562" x2="1372" y2="562" stroke="#E2E8F0" stroke-width="1"/>
+<text x="68" y="596" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#64748B" text-anchor="start">Action Buttons:</text>
+<g id="Kit_Btn_Primary_Gold">
+<rect x="68" y="612" width="168" height="42" fill="#E5A923" rx="8"/>
+<text x="152.0" y="637.68" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Gabung Zoom (CTA)</text>
+</g>
+<g id="Kit_Btn_Primary_Blue">
+<rect x="250" y="612" width="150" height="42" fill="#1E529E" rx="8"/>
+<text x="325.0" y="637.68" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Buka Zoom / PDF</text>
+</g>
+<g id="Kit_Btn_Success">
+<rect x="414" y="612" width="190" height="42" fill="#4CAF50" rx="8"/>
+<text x="509.0" y="637.68" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Validasi Otomatis (&gt;=45m)</text>
+</g>
+<g id="Kit_Btn_Danger">
+<rect x="618" y="612" width="140" height="42" fill="#D9534F" rx="8"/>
+<text x="688.0" y="637.68" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Akhiri Sesi</text>
+</g>
+<g id="Kit_Btn_Disabled">
+<rect x="772" y="612" width="174" height="42" fill="#E2E8F0" rx="8" stroke="#CBD5E1" stroke-width="1"/>
+<text x="859.0" y="637.68" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#64748B" text-anchor="middle">Sesi Telah Berakhir</text>
+</g>
+<text x="68" y="694" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#64748B" text-anchor="start">Status Badges &amp; Pills:</text>
+<g id="Kit_Badge_Hadir">
+<rect x="68" y="710" width="88" height="30" fill="#4CAF50" rx="5"/>
+<text x="112.0" y="728.96" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Hadir</text>
+</g>
+<g id="Kit_Badge_Belum">
+<rect x="170" y="710" width="108" height="30" fill="#D9534F" rx="5"/>
+<text x="224.0" y="728.96" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Belum Hadir</text>
+</g>
+<g id="Kit_Badge_Durasi">
+<rect x="292" y="710" width="88" height="30" fill="#ECFDF5" rx="5" stroke="#A7F3D0" stroke-width="1"/>
+<text x="336.0" y="728.96" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="middle">97 mnt</text>
+</g>
+<g id="Kit_Badge_Ended">
+<rect x="394" y="710" width="130" height="30" fill="#FEE2E2" rx="5" stroke="#FECACA" stroke-width="1"/>
+<text x="459.0" y="728.96" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#D9534F" text-anchor="middle">DIAKHIRI DOSEN</text>
+</g>
+<g id="Kit_Badge_Dosen">
+<rect x="538" y="710" width="84" height="30" fill="#E5A923" rx="5"/>
+<text x="580.0" y="728.96" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">Dosen</text>
+</g>
+<g id="Kit_Input_NIM">
+<text x="68" y="778" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="start">Input Field (Default)</text>
+<rect x="68" y="786" width="360" height="46" fill="#FFFFFF" rx="8" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="82" y="813.5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#94A3B8" text-anchor="start">Masukkan NIM atau NIDN Anda</text>
+</g>
+<g id="Kit_Dropdown_Pertemuan">
+<text x="456" y="778" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="start">Dropdown Selector (1 - 16 Pertemuan)</text>
+<rect x="456" y="786" width="390" height="46" fill="#FFFFFF" rx="8" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="470" y="813.5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#1E293B" text-anchor="start">API-00 · Pertemuan 4 — Web 4                  [v]</text>
+</g>
+<g id="Kit_Card_Stat_Sample">
+<rect x="874" y="766" width="496" height="72" fill="#EFF6FF" rx="8" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="888" y="806.5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#1E529E" text-anchor="start">Kartu Indikator Statistik Real-Time (Auto-Refresh AJAX 3 Detik)</text>
+</g>
+</g>
+</svg>
