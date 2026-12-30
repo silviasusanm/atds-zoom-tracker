@@ -1,8 +1,8 @@
 {
-    "name": "itds/zoom-session-tracker",
+    "name": "atds/zoom-session-tracker",
     "type": "project",
-    "description": "Rancang Bangun Sistem Web-Based Zoom Session Tracker untuk Analisis Durasi Kehadiran Mahasiswa Berbasis Integrasi API pada Perkuliahan Hybrid di ITDS Lubuk Pakam",
-    "keywords": ["laravel", "zoom-api", "hybrid-learning", "itds-lubuk-pakam"],
+    "description": "Rancang Bangun Sistem Web-Based Zoom Session Tracker untuk Analisis Durasi Kehadiran Mahasiswa Berbasis Integrasi API pada Perkuliahan Hybrid di ATDS Lubuk Pakam",
+    "keywords": ["laravel", "zoom-api", "hybrid-learning", "atds-lubuk-pakam"],
     "license": "MIT",
     "require": {
         "php": "^8.2",

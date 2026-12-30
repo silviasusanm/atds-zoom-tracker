@@ -1,0 +1,40 @@
+name: Auto Deploy ke InfinityFree
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  web-deploy:
+    name: Upload ke atdszoom.fast-page.org
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil Kode Terbaru dari GitHub
+        uses: actions/checkout@v4
+
+      - name: Sinkronisasi File ke InfinityFree via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER || 'ftpupload.net' }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          timeout: 60000
+          server-dir: ./atdszoom.fast-page.org/htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            database/**
+            figma-svg-package/**
+            app/**
+            resources/**
+            routes/**
+            *.docx
+            *.md
+            *.json
+            artisan
+            .env

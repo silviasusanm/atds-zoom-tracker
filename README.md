@@ -1,7 +1,7 @@
-# Sistem Web-Based Zoom Session Tracker (ITDS Lubuk Pakam)
+# Sistem Web-Based Zoom Session Tracker (ATDS Lubuk Pakam)
 
 **Judul Proyek Akhir:**
-> *Rancang Bangun Sistem Web-Based Zoom Session Tracker untuk Analisis Durasi Kehadiran Mahasiswa Berbasis Integrasi API pada Perkuliahan Hybrid di ITDS Lubuk Pakam*
+> *Rancang Bangun Sistem Web-Based Zoom Session Tracker untuk Analisis Durasi Kehadiran Mahasiswa Berbasis Integrasi API pada Perkuliahan Hybrid di ATDS Lubuk Pakam*
 
 **Tim Pengembang:** Silvia Susan Manalu & Puteri Tabita
 

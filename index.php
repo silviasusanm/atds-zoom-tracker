@@ -1,7 +1,7 @@
 <?php
 /**
  * Sistem Web-Based Zoom Session Tracker untuk Analisis Durasi Kehadiran Mahasiswa
- * Berbasis Integrasi API pada Perkuliahan Hybrid di ITDS Lubuk Pakam
+ * Berbasis Integrasi API pada Perkuliahan Hybrid di ATDS Lubuk Pakam
  *
  * Tim Pengembang: Silvia Susan Manalu & Puteri Tabita
  */
@@ -75,7 +75,10 @@ try {
 } catch (Throwable $e) {
     $sqlitePath = __DIR__ . '/database/db_zoom_itds.sqlite';
     if (!is_dir(__DIR__ . '/database')) {
-        mkdir(__DIR__ . '/database', 0777, true);
+        mkdir(__DIR__ . '/database', 0755, true);
+    }
+    if (!file_exists(__DIR__ . '/database/.htaccess')) {
+        @file_put_contents(__DIR__ . '/database/.htaccess', "Deny from all\n");
     }
     $pdo = new PDO('sqlite:' . $sqlitePath, null, null, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -228,6 +231,10 @@ function calculateEffectiveDuration(array $att): int {
 // Deteksi IP Wi-Fi Lokal Laptop
 function getNetworkBaseUrl(): string {
     $host = $_SERVER['HTTP_HOST'] ?? '127.0.0.1:8000';
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+        || (($_SERVER['SERVER_PORT'] ?? '') == '443');
+    $scheme = $isHttps ? 'https' : 'http';
     if (str_starts_with($host, '127.0.0.1') || str_starts_with($host, 'localhost')) {
         $lanIp = gethostbyname(gethostname());
         if ($lanIp && $lanIp !== '127.0.0.1' && filter_var($lanIp, FILTER_VALIDATE_IP)) {
@@ -235,7 +242,7 @@ function getNetworkBaseUrl(): string {
             return "http://{$lanIp}:{$port}/index.php";
         }
     }
-    return "http://{$host}/index.php";
+    return "{$scheme}://{$host}/index.php";
 }
 
 function autoGenerateZoomRoom(PDO $pdo, string $kodeKelas, int $pertemuanKe): array {
@@ -268,7 +275,7 @@ function buildZoomLaunchLinks(array $session, ?array $user = null): array {
         $passcode = 'veak3E';
     }
 
-    $displayName = $user ? ($user['nomor_induk'] . ' - ' . $user['name']) : 'Mahasiswa ITDS';
+    $displayName = $user ? ($user['nomor_induk'] . ' - ' . $user['name']) : 'Mahasiswa ATDS';
     $encodedName = rawurlencode($displayName);
 
     $appProtocolUrl = "zoommtg://zoom.us/join?confno={$cleanMeetingId}&uname={$encodedName}";
@@ -808,7 +815,7 @@ if ($action === 'export_excel' && isset($_GET['session_id'])) {
         header("Content-Disposition: attachment; filename=\"{$filename}\"");
         echo "<meta charset=\"UTF-8\">";
         echo "<table border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;\">";
-        echo "<tr><th colspan=\"8\" style=\"font-size:14px;background:#1E40AF;color:#FFFFFF;\">REKAPITULASI KEHADIRAN PERKULIAHAN HYBRID — ITDS LUBUK PAKAM</th></tr>";
+        echo "<tr><th colspan=\"8\" style=\"font-size:14px;background:#1E40AF;color:#FFFFFF;\">REKAPITULASI KEHADIRAN PERKULIAHAN HYBRID — ATDS LUBUK PAKAM</th></tr>";
         echo "<tr><td colspan=\"2\"><strong>Kode Kelas</strong></td><td colspan=\"6\">" . htmlspecialchars($ses['kode_kelas']) . "</td></tr>";
         echo "<tr><td colspan=\"2\"><strong>Mata Kuliah</strong></td><td colspan=\"6\">" . htmlspecialchars($ses['title']) . " (Pertemuan Ke-" . (int) $ses['pertemuan_ke'] . ")</td></tr>";
         echo "<tr><td colspan=\"2\"><strong>Materi Perkuliahan</strong></td><td colspan=\"6\">" . htmlspecialchars($ses['materi']) . "</td></tr>";
@@ -869,7 +876,8 @@ if ($action === 'print_report' && isset($_GET['session_id'])) {
         <html lang="id">
         <head>
             <meta charset="UTF-8">
-            <title>Laporan Presensi — <?= htmlspecialchars($ses['kode_kelas']) ?> Pertemuan <?= (int) $ses['pertemuan_ke'] ?></title>
+            <title>Laporan Presensi — <?= htmlspecialchars($ses['kode_kelas']) ?> Pertemuan <?= (int) $ses['pertemuan_ke'] ?> | ATDS</title>
+            <link rel="icon" type="image/png" href="logo-itds.png">
             <script src="https://cdn.tailwindcss.com"></script>
             <style>
                 @media print {
@@ -897,13 +905,13 @@ if ($action === 'print_report' && isset($_GET['session_id'])) {
                 </div>
 
                 <div class="flex items-center gap-4 border-b-2 border-slate-800 pb-4 mb-6">
-                    <img src="logo-itds.png" alt="Logo ITDS" class="w-16 h-16 object-contain">
+                    <img src="logo-itds.png" alt="Logo ATDS" class="w-16 h-16 object-contain">
                     <div class="text-center flex-1">
                         <h1 class="text-lg font-extrabold uppercase tracking-wide text-slate-900">
-                            INSTITUT TEKNOLOGI DAN BISNIS DELI SUMATERA (ITDS)
+                            AKADEMI TEKNIK DELI SERDANG (ATDS)
                         </h1>
                         <p class="text-xs font-semibold text-slate-600 uppercase">
-                            AKADEMI TEKNIK DELI SERDANG — LUBUK PAKAM, KABUPATEN DELI SERDANG
+                            LUBUK PAKAM — KABUPATEN DELI SERDANG
                         </p>
                         <p class="text-[11px] text-slate-500 mt-0.5">
                             Berita Acara & Rekapitulasi Durasi Kehadiran Perkuliahan Hybrid
@@ -1011,7 +1019,8 @@ if ($action === 'print_student_card' && $currentUser && $currentUser['role'] ===
     <html lang="id">
     <head>
         <meta charset="UTF-8">
-        <title>Kartu Presensi Mahasiswa — <?= htmlspecialchars($currentUser['name']) ?></title>
+        <title>Kartu Presensi Mahasiswa — <?= htmlspecialchars($currentUser['name']) ?> | ATDS</title>
+        <link rel="icon" type="image/png" href="logo-itds.png">
         <script src="https://cdn.tailwindcss.com"></script>
         <style>
             @media print {
@@ -1033,13 +1042,16 @@ if ($action === 'print_student_card' && $currentUser && $currentUser['role'] ===
             </div>
 
             <div class="flex items-center gap-4 border-b-2 border-slate-800 pb-4 mb-6">
-                <img src="logo-itds.png" alt="Logo ITDS" class="w-16 h-16 object-contain">
+                <img src="logo-itds.png" alt="Logo ATDS" class="w-16 h-16 object-contain">
                 <div class="text-center flex-1">
                     <h1 class="text-lg font-extrabold uppercase tracking-wide text-slate-900">
-                        INSTITUT TEKNOLOGI DAN BISNIS DELI SUMATERA (ITDS)
+                        AKADEMI TEKNIK DELI SERDANG (ATDS)
                     </h1>
                     <p class="text-xs font-semibold text-slate-600 uppercase">
-                        KARTU REKAPITULASI KEHADIRAN PERKULIAHAN HYBRID MAHASISWA
+                        LUBUK PAKAM — KABUPATEN DELI SERDANG
+                    </p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">
+                        Kartu Rekapitulasi Kehadiran Perkuliahan Hybrid Mahasiswa
                     </p>
                 </div>
             </div>
@@ -1518,7 +1530,8 @@ $isRegisterMode = (isset($_GET['mode']) && $_GET['mode'] === 'register') || $pen
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ITDS Zoom Session Tracker — Perkuliahan Hybrid</title>
+    <title>ATDS Zoom Session Tracker — Perkuliahan Hybrid</title>
+    <link rel="icon" type="image/png" href="logo-itds.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -1575,6 +1588,21 @@ $isRegisterMode = (isset($_GET['mode']) && $_GET['mode'] === 'register') || $pen
             if (el) {
                 el.classList.toggle('hidden');
             }
+        }
+
+        function togglePasswordVisibility(inputId, btnEl) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            const eyeOpen = btnEl.querySelector('.icon-eye-open');
+            const eyeClosed = btnEl.querySelector('.icon-eye-closed');
+            if (eyeOpen && eyeClosed) {
+                eyeOpen.classList.toggle('hidden', isHidden);
+                eyeClosed.classList.toggle('hidden', !isHidden);
+            }
+            btnEl.setAttribute('title', isHidden ? 'Sembunyikan Kata Sandi' : 'Tampilkan Kata Sandi');
+            btnEl.setAttribute('aria-label', isHidden ? 'Sembunyikan Kata Sandi' : 'Tampilkan Kata Sandi');
         }
     </script>
 </head>
@@ -1634,10 +1662,25 @@ $isRegisterMode = (isset($_GET['mode']) && $_GET['mode'] === 'register') || $pen
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">PIN / Kata Sandi Pribadi</label>
-                    <input type="password" name="user_pin" required
-                           placeholder="Masukkan PIN / kata sandi NIM Anda"
-                           class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-itds-blue outline-none text-sm">
+                    <label for="direct_join_pin" class="block text-xs font-bold text-slate-700 mb-1">PIN / Kata Sandi Pribadi</label>
+                    <div class="relative">
+                        <input type="password" name="user_pin" id="direct_join_pin" required
+                               placeholder="Masukkan PIN / kata sandi NIM Anda"
+                               class="w-full pl-3.5 pr-11 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-itds-blue outline-none text-sm">
+                        <button type="button"
+                                onclick="togglePasswordVisibility('direct_join_pin', this)"
+                                title="Tampilkan Kata Sandi"
+                                aria-label="Tampilkan Kata Sandi"
+                                class="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 hover:text-itds-blue focus:outline-none transition">
+                            <svg class="icon-eye-open w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            <svg class="icon-eye-closed w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
 
                 <div>
@@ -1696,7 +1739,7 @@ $isRegisterMode = (isset($_GET['mode']) && $_GET['mode'] === 'register') || $pen
                             AKADEMI TEKNIK DELI SERDANG
                         </h1>
                         <p class="text-xs sm:text-sm text-blue-100 font-medium">
-                            ATDS / ITDS Lubuk Pakam — Kabupaten Deli Serdang
+                            ATDS Lubuk Pakam — Kabupaten Deli Serdang
                         </p>
                     </div>
                 </div>
@@ -1754,9 +1797,24 @@ $isRegisterMode = (isset($_GET['mode']) && $_GET['mode'] === 'register') || $pen
                         </div>
                         <div>
                             <label for="user_pin" class="block text-xs font-bold text-slate-700 mb-1.5">PIN / Kata Sandi Pribadi</label>
-                            <input type="password" name="user_pin" id="user_pin" required autocomplete="new-password"
-                                   placeholder="Masukkan PIN / kata sandi akun Anda"
-                                   class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-itds-blue outline-none text-sm">
+                            <div class="relative">
+                                <input type="password" name="user_pin" id="user_pin" required autocomplete="new-password"
+                                       placeholder="Masukkan PIN / kata sandi akun Anda"
+                                       class="w-full pl-4 pr-11 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-itds-blue outline-none text-sm">
+                                <button type="button"
+                                        onclick="togglePasswordVisibility('user_pin', this)"
+                                        title="Tampilkan Kata Sandi"
+                                        aria-label="Tampilkan Kata Sandi"
+                                        class="absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-400 hover:text-itds-blue focus:outline-none transition">
+                                    <svg class="icon-eye-open w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                    <svg class="icon-eye-closed w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
                         <button type="submit"
                                 class="w-full bg-itds-gold hover:bg-itds-goldHover text-slate-900 font-extrabold py-3 rounded-lg text-sm shadow-md transition">
@@ -1786,7 +1844,7 @@ $isRegisterMode = (isset($_GET['mode']) && $_GET['mode'] === 'register') || $pen
                 </div>
 
                 <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 text-center text-xs text-slate-400">
-                    &copy; <?= date('Y') ?> ATDS / ITDS Lubuk Pakam — Silvia Susan Manalu & Puteri Tabita
+                    &copy; <?= date('Y') ?> ATDS Lubuk Pakam — Silvia Susan Manalu & Puteri Tabita
                 </div>
             </div>
 
@@ -2842,8 +2900,23 @@ $isRegisterMode = (isset($_GET['mode']) && $_GET['mode'] === 'register') || $pen
                                 <input type="text" name="name" required placeholder="Nama Lengkap" class="w-full px-3 py-2 rounded border border-slate-300 text-xs bg-white">
                             </div>
                             <div class="sm:col-span-2">
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">PIN Pribadi</label>
-                                <input type="password" name="custom_password" required placeholder="PIN..." class="w-full px-3 py-2 rounded border border-slate-300 text-xs bg-white">
+                                <label for="custom_password_input" class="block text-xs font-semibold text-slate-600 mb-1">PIN Pribadi</label>
+                                <div class="relative">
+                                    <input type="password" name="custom_password" id="custom_password_input" required placeholder="PIN..." class="w-full pl-3 pr-8 py-2 rounded border border-slate-300 text-xs bg-white">
+                                    <button type="button"
+                                            onclick="togglePasswordVisibility('custom_password_input', this)"
+                                            title="Tampilkan Kata Sandi"
+                                            aria-label="Tampilkan Kata Sandi"
+                                            class="absolute inset-y-0 right-0 flex items-center px-2 text-slate-400 hover:text-itds-blue focus:outline-none transition">
+                                        <svg class="icon-eye-open w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                        <svg class="icon-eye-closed w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                                        </svg>
+                                    </button>
+                                </div>
                             </div>
                             <div class="sm:col-span-2">
                                 <button type="submit" class="w-full bg-itds-blue text-white font-bold text-xs py-2 rounded">

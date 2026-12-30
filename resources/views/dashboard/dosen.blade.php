@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Dasbor Validasi Dosen — ITDS Zoom Tracker')
+@section('title', 'Dasbor Validasi Dosen — ATDS Zoom Tracker')
 
 @section('content')
 <div class="space-y-8">

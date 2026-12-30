@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Login Akademik — ITDS Zoom Tracker')
+@section('title', 'Login Akademik — ATDS Zoom Tracker')
 
 @section('content')
 <div class="max-w-md mx-auto mt-8 bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
     <div class="bg-itds-blue px-6 py-6 text-center border-b-4 border-itds-gold">
-        <img src="{{ asset('logo-itds.png') }}" alt="Logo ITDS" class="w-20 h-20 mx-auto mb-3 rounded-full bg-white p-1 border-2 border-itds-gold shadow-lg object-contain">
+        <img src="{{ asset('logo-itds.png') }}" alt="Logo ATDS" class="w-20 h-20 mx-auto mb-3 rounded-full bg-white p-1 border-2 border-itds-gold shadow-lg object-contain">
         <h2 class="text-xl font-extrabold text-white tracking-wide">PORTAL PRESENSI HYBRID</h2>
         <p class="text-itds-gold text-xs font-bold uppercase mt-1">
-            ITDS Lubuk Pakam — Akademi Teknik Deli Serdang
+            ATDS Lubuk Pakam — Akademi Teknik Deli Serdang
         </p>
     </div>
 

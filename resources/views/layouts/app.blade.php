@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'ITDS Zoom Session Tracker')</title>
+    <title>@yield('title', 'ATDS Zoom Session Tracker')</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -29,13 +29,13 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
                 <div class="flex items-center space-x-3">
-                    <img src="{{ asset('logo-itds.png') }}" alt="Logo ITDS" class="w-10 h-10 rounded-full bg-white p-0.5 border-2 border-itds-gold shadow">
+                    <img src="{{ asset('logo-itds.png') }}" alt="Logo ATDS" class="w-10 h-10 rounded-full bg-white p-0.5 border-2 border-itds-gold shadow">
                     <div>
                         <span class="text-white font-bold text-lg tracking-wide block leading-none">
                             ZOOM SESSION TRACKER
                         </span>
                         <span class="text-itds-gold text-xs font-semibold tracking-wider uppercase">
-                            ITDS Lubuk Pakam — Perkuliahan Hybrid
+                            ATDS Lubuk Pakam — Perkuliahan Hybrid
                         </span>
                     </div>
                 </div>
@@ -71,7 +71,7 @@
     </main>
 
     <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
-        &copy; {{ date('Y') }} Sistem Web-Based Zoom Session Tracker — ITDS Lubuk Pakam.
+        &copy; {{ date('Y') }} Sistem Web-Based Zoom Session Tracker — ATDS Lubuk Pakam.
     </footer>
 
 </body>
